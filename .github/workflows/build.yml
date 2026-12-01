@@ -12,6 +12,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Unzip project
+        run: |
+          for z in ./*.zip; do
+            [ -e "$z" ] && unzip -q -o "$z"
+          done
+          true
+
       - name: Find project folder
         id: find
         run: |
